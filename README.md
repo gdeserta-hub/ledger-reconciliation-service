@@ -8,8 +8,9 @@ Transaction batch reconciliation, duplicate/amount/balance discrepancy detection
 - **BALANCE_MISMATCH:** Flags differences between opening+net transaction balance and reported account balance.
 - **Hash-Chained Audit Trail:** Builds and verifies SHA-256 chain integrity across discrepancy records.
 
-## Run Tests & CLI
+## CLI Usage & Tests
 ```bash
 npm test
 npm run reconcile
+node src/cli.js --input=data/sample-ledger-batch.json --out=/tmp/ledger-report.json
 ```
