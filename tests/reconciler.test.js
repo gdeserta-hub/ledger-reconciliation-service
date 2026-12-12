@@ -30,4 +30,18 @@ describe("Ledger Reconciliation Service", () => {
     chain[0].entry.detail = "tampered";
     expect(verifyAuditChain(chain)).toBe(false);
   });
+
+  it("marks balanced batch with valid credit/debit as reconciled", () => {
+    const report = reconcileLedger({
+      batchId: "b-clean",
+      accounts: [{ accountId: "acc-1", openingBalance: 1000, reportedBalance: 1200 }],
+      transactions: [
+        { txId: "t-10", accountId: "acc-1", type: "credit", amount: 400 },
+        { txId: "t-11", accountId: "acc-1", type: "debit", amount: 200 }
+      ]
+    });
+    expect(report.reconciled).toBe(true);
+    expect(report.totalDiscrepancies).toBe(0);
+    expect(report.auditChainValid).toBe(true);
+  });
 });
