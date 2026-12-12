@@ -18,7 +18,13 @@ describe("Ledger Reconciliation Service", () => {
     expect(report.auditChainValid).toBe(true);
   });
 
-  it("detects tampered audit chain entries", () => {
+  it("flags invalid amounts and detects tampered audit chain entries", () => {
+    const report = reconcileLedger({
+      batchId: "b-2",
+      accounts: [{ accountId: "acc-1", openingBalance: 1000, reportedBalance: 1000 }],
+      transactions: [{ txId: "t-bad", accountId: "acc-1", type: "debit", amount: -100 }]
+    });
+    expect(report.discrepancies.some((d) => d.code === "INVALID_AMOUNT")).toBe(true);
     const chain = buildAuditChain([{ code: "BALANCE_MISMATCH", detail: "test" }]);
     expect(verifyAuditChain(chain)).toBe(true);
     chain[0].entry.detail = "tampered";
